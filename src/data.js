@@ -8,7 +8,7 @@ export const projects = [
     impact:
       "Built a high-end luxury real estate discovery platform with dynamic listing filters and investor campaign flows, increasing property inquiry conversions by 35%.",
     desc: "A high-end luxury real estate discovery platform featuring dynamic listing filters, immersive property showcases, investor campaign flows, and automated lead inquiry management.",
-    image: "/projects/PropertyJar.png",
+    image: "/projects/Propertyjar-Image.png",
     live: "https://propertyjarrealty.com",
     code: "https://github.com/PropertyJarRealty/propertyjarrealty",
   },
@@ -20,9 +20,27 @@ export const projects = [
     impact:
       "Built a full-stack gadget commerce and trade-in platform featuring automated device valuation, real-time Supabase inventory sync, and animated product walkthroughs.",
     desc: "A full-stack gadget commerce and trade-in platform featuring automated device valuation, real-time Supabase inventory sync, and animated product walkthroughs.",
-    image: "/projects/Imart Devices.png",
+    image: "/projects/Imart-Image.png",
     live: "https://imart-devices.tech",
     code: "https://github.com/donvictory/TWD-Devices",
+  },
+  {
+    id: 6,
+    title: "Anvila",
+    tags: ["next.js", "react", "typescript", "tailwind", "tanstack-query", "zod"],
+    desc: "Anvila turns a simple written description into a complete, ready-to-use AI agent package you can share, publish, and reuse. Setting up AI assistants is usually repetitive and messy: people rewrite the same instructions across chats, with no clean way to organise an agent's personality, rules, and abilities, or to share that setup with others. Anvila packages it all from one clear setup.",
+    image: "/projects/Anvila.png",
+    live: "https://anvila.hng14.com/",
+    code: "https://github.com/hngprojects/anvila-ui",
+  },
+  {
+    id: 7,
+    title: "FaithCare",
+    tags: ["react", "next.js", "typescript", "tailwind", "tanstack-query", "tiptap"],
+    desc: "A digital pastoral care and spiritual growth platform. Individuals can meditate, take notes during sermons, and navigate scripture, while organisations are onboarded to keep records of their first-time and second-time visitors and follow up with them.",
+    image: "/projects/Faithcare.png",
+    live: "https://faithcare-home.vercel.app/",
+    code: "https://github.com/JasmondWorks/Faithcare-Frontend",
   },
   {
     id: 3,

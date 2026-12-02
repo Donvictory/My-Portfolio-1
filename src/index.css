@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-archivo: "Archivo";
+  --font-poppins: "Poppins";
+  --accent-warm: #c2571a;
   --bg: #f4efe6;
   --surface: #fbf9f5;
   --surface-subtle: #eee8dd;
@@ -20,6 +23,7 @@
 }
 
 :root.dark {
+  --accent-warm: #f08a4b;
   --bg: #121110;
   --surface: #1a1917;
   --surface-subtle: #201f1c;
@@ -52,9 +56,10 @@
   --color-accent: var(--accent);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-glow: var(--accent-glow);
+  --color-accent-warm: var(--accent-warm);
   --color-badge-bg: var(--badge-bg);
 
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -127,6 +132,65 @@
     :is(a, button):hover .roll-unit,
     :is(a, button):focus-visible .roll-unit {
       transform: none;
+    }
+  }
+
+  /* Pinned project story */
+  .story-panel {
+    opacity: 0;
+    translate: 0 14px;
+    pointer-events: none;
+    transition: opacity 0.45s ease, translate 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .story-panel.is-active {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition-delay: 0.08s;
+  }
+
+  .story-shot {
+    box-shadow: var(--card-shadow);
+    transition: opacity 0.5s ease, scale 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  }
+
+  @media (min-width: 700px) {
+    .story-shot {
+      opacity: 0.35;
+      scale: 0.96;
+    }
+
+    .story-shot.is-active {
+      opacity: 1;
+      scale: 1;
+      box-shadow: var(--card-shadow-hover);
+    }
+  }
+
+  .story-nav-icon {
+    color: var(--color-text-tertiary);
+    transition:
+      rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+      translate 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .story-nav:hover .story-nav-icon {
+    translate: 2px 0;
+  }
+
+  .story-nav[aria-current="true"] .story-nav-icon {
+    rotate: 90deg;
+    translate: 0 0;
+    color: var(--accent-warm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-panel,
+    .story-shot,
+    .story-nav-icon {
+      transition: none;
     }
   }
 
@@ -260,4 +324,123 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-text-tertiary);
+}
+
+/*
+ * Display headings: wide, heavy Archivo.
+ * Deliberately outside any @layer so these beat Tailwind's font-weight / tracking
+ * utilities on headings. Sizes and line heights still come from each heading's classes.
+ */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-weight: 800;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Hero photo: offset outline frame behind the portrait */
+.hero-photo-frame {
+  border: 2px solid var(--accent-warm);
+}
+
+/* Hero marquee: two crossing tilted bands; the front one scrolls a word loop. */
+.hero-marquee {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 7.5rem;
+  overflow: hidden;
+}
+
+.hero-marquee-band {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 50%;
+}
+
+.hero-marquee-back {
+  height: 3.25rem;
+  margin-top: -1.625rem;
+  background: var(--accent-warm);
+  rotate: 2deg;
+}
+
+.hero-marquee-front {
+  height: 3.75rem;
+  margin-top: -1.875rem;
+  display: flex;
+  align-items: center;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  rotate: -2.5deg;
+  overflow: hidden;
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 40s linear infinite;
+}
+
+.hero-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.hero-marquee-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent-warm);
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}
+
+/* Hero text: geometric Poppins, matching the hero design reference.
+   Class selectors here outrank the global h1 Archivo rule. */
+.font-hero {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.font-hero-light {
+  font-weight: 400;
+  letter-spacing: 0;
 }

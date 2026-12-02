@@ -103,6 +103,14 @@ const ProjectModal = ({ project, onClose }) => {
                       Launch Live Product <ArrowUpRight size={14} />
                     </a>
                   )}
+                  {!project.live && project.liveSoon && (
+                    <span
+                      className="btn-minimal-primary opacity-45 cursor-not-allowed select-none"
+                      aria-disabled="true"
+                    >
+                      Live link coming soon
+                    </span>
+                  )}
                   {project.code && (
                     <a
                       href={project.code}

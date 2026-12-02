@@ -1,25 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   Github,
-  LayoutGrid,
+  GalleryVertical,
   List,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
-import ProjectCard from "./ProjectCard";
-import { dockCards } from "../motion/magneticDock";
+import ProjectStory from "./ProjectStory";
+import RollText from "./RollText";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// How many projects show before "Show more".
+const INITIAL_COUNT = 4;
+
 const SelectedWorks = ({ projects, onSelectProject }) => {
-  const [viewMode, setViewMode] = useState("grid");
+  const [viewMode, setViewMode] = useState("story");
   const [filter, setFilter] = useState("all");
+  const [showAll, setShowAll] = useState(false);
   const worksRef = useRef(null);
 
-  const filteredProjects = projects.filter((p) =>
-    filter === "all" ? true : p.tags.includes(filter)
+  const filteredProjects = useMemo(
+    () => projects.filter((p) => (filter === "all" ? true : p.tags.includes(filter))),
+    [projects, filter]
   );
+
+  const visibleProjects = useMemo(
+    () => (showAll ? filteredProjects : filteredProjects.slice(0, INITIAL_COUNT)),
+    [filteredProjects, showAll]
+  );
+  const hiddenCount = filteredProjects.length - visibleProjects.length;
+  const canToggle = filteredProjects.length > INITIAL_COUNT;
+
+  const collapse = () => {
+    setShowAll(false);
+    worksRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     if (!worksRef.current) return;
@@ -41,7 +60,6 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
   }, []);
 
   useEffect(() => {
-    let releaseCards = () => { };
     const ctx = gsap.context(() => {
       gsap.set(".works-header-anim", { opacity: 0, y: 20 });
       ScrollTrigger.create({
@@ -82,10 +100,7 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
           }),
       });
 
-      if (viewMode === "grid") {
-        releaseCards = dockCards(gsap.utils.toArray(".project-card"));
-        return;
-      }
+      if (viewMode === "story") return;
       const elements = gsap.utils.toArray(".works-table-anim");
 
       if (elements.length > 0) {
@@ -142,7 +157,6 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(timer);
-      releaseCards();
       ctx.revert();
     };
   }, [viewMode, filter]);
@@ -169,7 +183,10 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
             ].map((f) => (
               <button
                 key={f.id}
-                onClick={() => setFilter(f.id)}
+                onClick={() => {
+                  setFilter(f.id);
+                  setShowAll(false);
+                }}
                 className={`px-3 py-1 rounded-[4px] text-xs font-medium transition-colors ${filter === f.id
                   ? "bg-surface text-text-primary font-semibold shadow-xs border border-border"
                   : "text-text-secondary hover:text-text-primary"
@@ -182,16 +199,16 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
 
           <div className="flex items-center gap-1 p-1 rounded-[4px] bg-surface-subtle border border-border">
             <button
-              onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-[4px] text-xs transition-colors flex items-center gap-1.5 ${viewMode === "grid"
+              onClick={() => setViewMode("story")}
+              className={`p-1.5 rounded-[4px] text-xs transition-colors flex items-center gap-1.5 ${viewMode === "story"
                 ? "bg-surface text-text-primary font-semibold shadow-xs border border-border"
                 : "text-text-secondary hover:text-text-primary"
                 }`}
-              title="Grid View"
-              aria-label="Grid View"
+              title="Story View"
+              aria-label="Story View"
             >
-              <LayoutGrid size={14} />
-              <span className="hidden sm:inline-block text-[11px]">Grid</span>
+              <GalleryVertical size={14} />
+              <span className="hidden sm:inline-block text-[11px]">Story</span>
             </button>
             <button
               onClick={() => setViewMode("table")}
@@ -209,16 +226,8 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
         </div>
       </div>
 
-      {viewMode === "grid" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onClick={onSelectProject}
-            />
-          ))}
-        </div>
+      {viewMode === "story" && (
+        <ProjectStory key={filter} projects={visibleProjects} onSelectProject={onSelectProject} />
       )}
 
       {viewMode === "table" && (
@@ -234,7 +243,7 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
-                {filteredProjects.map((project, idx) => (
+                {visibleProjects.map((project, idx) => (
                   <tr
                     key={project.id}
                     className="hover:bg-surface-subtle transition-colors cursor-pointer group"
@@ -282,6 +291,15 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
                             Live <ArrowUpRight size={11} />
                           </a>
                         )}
+                        {!project.live && project.liveSoon && (
+                          <span
+                            className="btn-minimal-primary !py-1 !px-2 sm:!px-2.5 !text-[10px] sm:!text-[11px] !rounded-[4px] whitespace-nowrap opacity-45 cursor-not-allowed"
+                            aria-disabled="true"
+                            title="Live link coming soon"
+                          >
+                            Soon
+                          </span>
+                        )}
                         {project.code && (
                           <a
                             href={project.code}
@@ -300,6 +318,20 @@ const SelectedWorks = ({ projects, onSelectProject }) => {
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {canToggle && (
+        <div className="flex justify-center pt-4">
+          {showAll ? (
+            <button type="button" onClick={collapse} className="btn-minimal-secondary">
+              <RollText text="Show less" /> <ChevronUp size={14} />
+            </button>
+          ) : (
+            <button type="button" onClick={() => setShowAll(true)} className="btn-minimal-secondary">
+              <RollText text={`Show more projects (${hiddenCount})`} /> <ChevronDown size={14} />
+            </button>
+          )}
         </div>
       )}
     </section>

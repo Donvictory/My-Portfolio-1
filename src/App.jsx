@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -29,7 +29,7 @@ import { dockCards } from "./motion/magneticDock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SceneCanvas = lazy(() => import("./scene/SceneCanvas"));
+const MARQUEE_WORDS = ["Frontend", "Backend", "Automation", "System Design", "User-first"];
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -353,9 +353,6 @@ function App() {
 
   return (
     <div ref={containerRef} className="min-h-screen font-sans text-text-primary antialiased selection:bg-accent selection:text-accent-contrast">
-      <Suspense fallback={null}>
-        <SceneCanvas />
-      </Suspense>
 
       <header className="sticky top-0 z-50 bg-bg/85 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl xl:max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
@@ -367,7 +364,7 @@ function App() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-xs" />
             <span>Donvictory Adewumi</span>
             <span className="hidden sm:inline-block text-text-tertiary font-mono text-xs font-normal">
-              / Frontend Engineer
+              / Software Engineer
             </span>
           </a>
 
@@ -431,58 +428,80 @@ function App() {
         <section
           id="intro"
           ref={introRef}
-          className={`relative pt-14 pb-20 sm:pt-20 sm:pb-24 space-y-10 scroll-mt-20 ${heroRevealMode === "animate" ? "hero-await" : ""}`}
+          className={`relative pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-20 ${heroRevealMode === "animate" ? "hero-await" : ""}`}
         >
-          <div className="space-y-6 max-w-4xl">
-            <div className="hero-anim flex items-center gap-2">
-              <span className="mono-label text-emerald-600 dark:text-emerald-400 font-semibold">Available for Work</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-14 lg:gap-12 items-center">
+            <div className="space-y-6">
+              <p className="hero-anim font-hero font-hero-light text-xl sm:text-2xl text-text-primary">
+                <span className="hero-word inline-block mr-[0.25em]">Hello,</span>
+                <span className="hero-word inline-block">I'm</span>
+              </p>
+
+              <h1 className="hero-anim font-hero text-5xl sm:text-7xl xl:text-8xl text-text-primary leading-[1.05]">
+                <span className="hero-word inline-block mr-[0.25em]">Donvictory</span>
+                <span className="hero-word inline-block">Adewumi</span>
+              </h1>
+
+              <p className="hero-anim hero-support text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl font-normal">
+                A software developer building user-first products that are fast, secure, and precise in both logic and design. I work with JavaScript, React, and Next.js on the frontend, and build automated workflows that power reliable backend systems.
+              </p>
+
+              <div className="hero-anim hero-support flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#works"
+                  onClick={(e) => handleNavClick(e, "works")}
+                  className="btn-minimal-primary"
+                >
+                  <RollText text="View Projects" mode="letters" /> <ArrowDown size={14} />
+                </a>
+                <a
+                  href="/cv.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-minimal-secondary"
+                >
+                  <RollText text="Read Resume / CV" mode="letters" /> <ArrowUpRight size={14} />
+                </a>
+              </div>
+
+              <div className="hero-anim hero-support flex items-center gap-2.5 pt-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                </span>
+                <span className="text-sm font-semibold text-text-primary">Available for work</span>
+                <span className="hidden sm:inline text-sm text-text-tertiary">· Lagos, Nigeria · Remote worldwide</span>
+              </div>
             </div>
 
-            <h1 className="hero-anim font-display font-normal text-5xl sm:text-7xl lg:text-8xl tracking-[-0.015em] text-text-primary leading-[1.02] [text-wrap:balance]">
-              {["Hi", "there,"].map((w) => (
-                <span key={w} className="hero-word inline-block mr-[0.22em]">{w}</span>
-              ))}
-              <span className="hero-word inline-block mr-[0.22em] italic">welcome</span>
-              {["to", "my", "page!"].map((w, i, arr) => (
-                <span key={w} className={`hero-word inline-block ${i < arr.length - 1 ? "mr-[0.22em]" : ""}`}>{w}</span>
-              ))}
-            </h1>
-
-            <p className="hero-anim hero-support text-base sm:text-lg text-text-secondary leading-relaxed max-w-3xl font-normal">
-              I'm <span className="font-semibold text-text-primary">Donvictory</span>, a software developer building user-first products that are fast, secure, and precise in both logic and design. I work with JavaScript, React, and Next.js on the frontend, and build automated workflows that power reliable backend systems.
-            </p>
+            <div className="hero-anim hero-support relative hidden lg:block w-[88%] ml-auto mr-4">
+              <div className="hero-photo-frame absolute -left-7 top-12 -bottom-8 right-10" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden bg-surface-subtle shadow-md">
+                <img
+                  src="/projects/about-pic.jpeg"
+                  alt="Donvictory Adewumi"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="hero-anim hero-support flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#works"
-              onClick={(e) => handleNavClick(e, "works")}
-              className="btn-minimal-primary"
-            >
-              <RollText text="View Projects" mode="letters" /> <ArrowDown size={14} />
-            </a>
-            <a
-              href="/cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-minimal-secondary"
-            >
-              <RollText text="Read Resume / CV" mode="letters" /> <ArrowUpRight size={14} />
-            </a>
-            <button
-              onClick={copyEmail}
-              className="btn-minimal-secondary"
-            >
-              {copied ? (
-                <>
-                  <Check size={14} className="text-emerald-500" /> <RollText text="Copied Email" />
-                </>
-              ) : (
-                <>
-                  <Copy size={14} /> <RollText text="Copy Email" />
-                </>
-              )}
-            </button>
+          <div className="hero-anim hero-support hero-marquee mt-20 sm:mt-24" aria-hidden="true">
+            <div className="hero-marquee-band hero-marquee-back" />
+            <div className="hero-marquee-band hero-marquee-front">
+              <div className="hero-marquee-track">
+                {[0, 1].map((copy) => (
+                  <div key={copy} className="hero-marquee-group">
+                    {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((w, i) => (
+                      <span key={i} className="hero-marquee-item">
+                        {w}
+                        <span className="hero-marquee-dot" />
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -523,10 +542,10 @@ function App() {
               },
               {
                 idx: "04",
-                title: "AI-Assisted Backend Development",
-                desc: "Using AI tools to plan and build backend systems, set up databases, create APIs, fix bugs, and test implementations while understanding how everything works behind the scenes.",
+                title: "Rapid Backend Engineering",
+                desc: "Moving quickly from idea to a working backend: planning the system, setting up databases, building APIs, and debugging and testing, while staying hands-on with how every piece works under the hood.",
                 label: "Areas of focus",
-                stack: ["AI-Assisted Development", "Backend Setup", "API Development", "Database Configuration", "AI Pair Programming", "Debugging & Testing"],
+                stack: ["Rapid Prototyping", "Workflow Automation", "Backend Setup", "API Development", "Database Configuration", "Debugging & Testing"],
               },
             ].map((item) => (
               <div
