@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -361,11 +361,7 @@ function App() {
             onClick={(e) => handleNavClick(e, "intro")}
             className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-text-primary hover:opacity-80 transition-opacity"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-xs" />
             <span>Donvictory Adewumi</span>
-            <span className="hidden sm:inline-block text-text-tertiary font-mono text-xs font-normal">
-              / Software Engineer
-            </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-1.5">
@@ -432,14 +428,14 @@ function App() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-14 lg:gap-12 items-center">
             <div className="space-y-6">
-              <p className="hero-anim font-hero font-hero-light text-xl sm:text-2xl text-text-primary">
+              <p className="hero-anim font-greeting text-2xl sm:text-3xl text-text-primary">
                 <span className="hero-word inline-block mr-[0.25em]">Hello,</span>
                 <span className="hero-word inline-block">I'm</span>
               </p>
 
               <h1 className="hero-anim font-hero text-5xl sm:text-7xl xl:text-8xl text-text-primary leading-[1.05]">
                 <span className="hero-word inline-block mr-[0.25em]">Donvictory</span>
-                <span className="hero-word inline-block">Adewumi</span>
+                <span className="hero-word inline-block text-accent-warm">Adewumi</span>
               </h1>
 
               <p className="hero-anim hero-support text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl font-normal">
@@ -465,10 +461,6 @@ function App() {
               </div>
 
               <div className="hero-anim hero-support flex items-center gap-2.5 pt-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                </span>
                 <span className="text-sm font-semibold text-text-primary">Available for work</span>
                 <span className="hidden sm:inline text-sm text-text-tertiary">· Lagos, Nigeria · Remote worldwide</span>
               </div>

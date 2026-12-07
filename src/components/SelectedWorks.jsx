@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -13,8 +13,6 @@ import ProjectStory from "./ProjectStory";
 import RollText from "./RollText";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// How many projects show before "Show more".
 const INITIAL_COUNT = 4;
 
 const SelectedWorks = ({ projects, onSelectProject }) => {
